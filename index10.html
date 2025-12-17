@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="index10.css">
+</head>
+<body>
+
+  <div class="card">
+    <h2>Task Manager</h2>
+
+    <div class="input-box">
+      <input id="task" placeholder="Enter your task">
+      <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="list"></ul>
+
+    <button class="load" onclick="loadTasks()">ChatGPT</button>
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    const list = document.getElementById("list")
+    const msg = document.getElementById("msg")
+
+    function addTask() {
+      const t = document.getElementById("task").value
+      if (t === "") return
+      const tasks = JSON.parse(localStorage.getItem("tasks")) || []
+      tasks.push(t)
+      localStorage.setItem("tasks", JSON.stringify(tasks))
+      showTasks()
+      document.getElementById("task").value = ""
+    }
+
+    function removeTask(i) {
+      const tasks = JSON.parse(localStorage.getItem("tasks")) || []
+      tasks.splice(i, 1)
+      localStorage.setItem("tasks", JSON.stringify(tasks))
+      showTasks()
+    }
+
+    function showTasks() {
+      list.innerHTML = ""
+      const tasks = JSON.parse(localStorage.getItem("tasks")) || []
+      tasks.forEach((task, i) => {
+        const li = document.createElement("li")
+        li.innerHTML = `
+          <span>${task}</span>
+          <button class="del" onclick="removeTask(${i})">✖</button>
+        `
+        list.appendChild(li)
+      })
+    }
+
+    async function loadTasks() {
+      try {
+        const res = await fetch("https://jsonplaceholder.typicode.com/todos?_limit=3")
+        const data = await res.json()
+        data.forEach(item => {
+          const li = document.createElement("li")
+          li.textContent = item.title
+          list.appendChild(li)
+        })
+      } catch {
+        msg.textContent = "Unable to load tasks"
+      }
+    }
+
+    showTasks()
+  </script>
+
+</body>
+</html>

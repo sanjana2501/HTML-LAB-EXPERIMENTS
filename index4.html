@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Themed Layout</title>
+  <link rel="stylesheet" href="index4.css">
+</head>
+<body class="light-theme">
+  <header class="header">
+    <h1>Themed Layout</h1>
+    <button id="themeToggle">Switch Theme</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Welcome</h2>
+      <p>This is a themed layout </p>
+    </section>
+    <section class="card">
+      <h2>Reusable Styles</h2>
+      <p>SCSS helps us write clean and efficient CSS</p>
+    </section>
+  </main>
+
+  <script>
+    const btn = document.getElementById("themeToggle");
+    const body = document.body;
+
+    btn.addEventListener("click", () => {
+      body.classList.toggle("dark-theme");
+      body.classList.toggle("light-theme");
+    });
+  </script>
+</body>
+</html>

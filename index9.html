@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Indian Travel</title>
+  <link rel="stylesheet" href="index9.css">
+</head>
+<body>
+
+  <h1>Welcome Tourists!</h1>
+  <button id="loadBtn">Get Started</button>
+
+  <div id="container"></div>
+
+  <script>
+    const btn = document.getElementById("loadBtn")
+    const container = document.getElementById("container")
+
+    function getPlaces() {
+      return new Promise(resolve => {
+        setTimeout(() => {
+          resolve([
+            { name: "Taj Mahal", city: "Agra" },
+            { name: "Charminar", city: "Hyderabad" },
+            { name: "Gateway of India", city: "Mumbai" },
+            { name: "Golden Temple", city: "Amritsar" },
+            { name: "Mysore Palace", city: "Mysuru" },
+            { name: "Meenakshi Temple", city: "Madurai" }
+          ])
+        }, 800)
+      })
+    }
+
+    async function showPlaces() {
+      const data = await getPlaces()
+      container.innerHTML = ""
+      data.forEach(place => {
+        const card = document.createElement("div")
+        card.className = "card"
+        card.innerHTML = `
+          <h3>${place.name}</h3>
+          <p>${place.city}</p>
+        `
+        container.appendChild(card)
+      })
+    }
+
+    btn.addEventListener("click", showPlaces)
+  </script>
+
+</body>
+</html>

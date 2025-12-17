@@ -1,0 +1,141 @@
+body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", Arial;
+  background: linear-gradient(120deg, #667eea, #764ba2);
+}
+
+.card {
+  background: white;
+  width: calc(100% - 60%);
+  max-width: 400px;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0px 12px 30px rgba(0,0,0,0.2);
+}body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", Arial;
+  background: linear-gradient(120deg, #667eea, #764ba2);
+}
+
+.card {
+  background: white;
+  width: calc(100% - 60%);
+  max-width: 400px;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0px 12px 30px rgba(0,0,0,0.2);
+}
+
+.input-box {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #667eea;
+  color: white;
+  cursor: pointer;
+}
+
+.load {
+  width: 100%;
+  margin-top: 15px;
+  background: #764ba2;
+}
+
+ul {
+  padding: 0;
+  margin: 20px 0;
+}
+
+li {
+  list-style: none;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #f4f6ff;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.del {
+  background: #ff4d4d;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+#msg {
+  color: red;
+}
+
+
+h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.input-box {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #667eea;
+  color: white;
+  cursor: pointer;
+}
+
+.load {
+  width: 100%;
+  margin-top: 15px;
+  background: #764ba2;
+}
+
+ul {
+  padding: 0;
+  margin: 20px 0;
+}
+
+li {
+  list-style: none;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #f4f6ff;
+  border-radius: 8px;
+  text-align: left;
+}
+
+#msg {
+  color: red;
+  margin-top: 10px;
+}

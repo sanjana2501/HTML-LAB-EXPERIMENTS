@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personalized Greeting</title>
+    <link rel="stylesheet" href="index6.css">
+</head>
+<body>
+
+    <div class="greeting-card">
+
+        <h1>Welcome!</h1>
+        <p class="subtitle">Tell us about you</p>
+
+        <div class="inputs">
+            <input type="text" id="nameInput" placeholder="Enter your name">
+
+            <select id="moodInput">
+                <option value="">Select your mood</option>
+                <option value="happy">Happy 😊</option>
+                <option value="sad">Sad 😔</option>
+                <option value="excited">Excited 🤩</option>
+            </select>
+
+            <button onclick="showGreeting()">Show Greeting</button>
+        </div>
+
+        <div id="message" class="message-box"></div>
+
+    </div>
+
+  
+    <script>
+        function showGreeting() {
+            var name = document.getElementById("nameInput").value;
+            var mood = document.getElementById("moodInput").value;
+            var messageBox = document.getElementById("message");
+
+            var hour = new Date().getHours();
+            var timeGreeting;
+
+            if (hour < 12) {
+                timeGreeting = "Good Morning";
+            } else if (hour < 18) {
+                timeGreeting = "Good Afternoon";
+            } else {
+                timeGreeting = "Good Evening";
+            }
+
+            if (name === "" || mood === "") {
+                messageBox.innerText =
+                    "Please enter your name and select your mood 😊";
+            } else {
+                messageBox.innerText =
+                    timeGreeting + " " + name +
+                    "! We're glad you're feeling " + mood + " today 🌸";
+            }
+
+            messageBox.classList.add("show");
+        }
+    </script>
+
+</body>
+</html>

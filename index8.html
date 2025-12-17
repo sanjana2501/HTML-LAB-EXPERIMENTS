@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Display</title>
+    <link rel="stylesheet" href="index8.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Product Showcase</h1>
+
+    <div class="product-grid">
+
+       
+        <div class="product-card" id="p1">
+            <img src="index8delllaptop.webp" alt="Laptop">
+            <h3 class="title"></h3>
+            <p class="price"></p>
+        </div>
+ 
+        <div class="product-card" id="p2">
+            <img src="index8mobile.webp" alt="Mobile">
+            <h3 class="title"></h3>
+            <p class="price"></p>
+        </div> 
+
+       
+        <div class="product-card" id="p3">
+            <img src="index8sonyheadphones.jpg" alt="Headphones">
+            <h3 class="title"></h3>
+            <p class="price"></p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+   
+    class Product {
+        constructor(name, price) {
+            this.name = name;
+            this.price = price;
+        }
+
+        getPrice() {
+            return "₹" + this.price;
+        } 
+    }
+
+    
+    class ElectronicProduct extends Product {
+        constructor(name, price, brand) {
+            super(name, price);
+            this.brand = brand;
+        }
+
+        getTitle() {
+            return this.brand + " " + this.name;
+        }
+    }
+
+    
+    var product1 = new ElectronicProduct("Laptop", 60000, "Dell");
+    var product2 = new ElectronicProduct("Mobile", 25000, "Samsung");
+    var product3 = new ElectronicProduct("Headphones", 3000, "Sony");
+
+    
+    document.querySelector("#p1 .title").innerText = product1.getTitle();
+    document.querySelector("#p1 .price").innerText = product1.getPrice();
+
+    document.querySelector("#p2 .title").innerText = product2.getTitle();
+    document.querySelector("#p2 .price").innerText = product2.getPrice();
+
+    document.querySelector("#p3 .title").innerText = product3.getTitle();
+    document.querySelector("#p3 .price").innerText = product3.getPrice();
+</script>
+
+</body>
+</html>
